@@ -530,29 +530,4 @@ Let there be uptime!
 
 
 ## 12 Important change log
-
-Version |	Date   |	Description
-
-1.4.9	    2022-11-16   README updates, set tag and mark for pre_release
-
-1.4.3-8	    2022-11-16   Bug fixes to route-guard, remove.yml, additions to aide.conf, bash-guard added, minor bug fixes
-
-1.4.2	    2022-11-11   Bug fix, rsyslog restart added when changed
-
-1.4.1	    2022-11-10   Sanity checks added: systemd verify, fstab/device checker, IO error check; bug fixes
-
-1.3.1	    2022-11-10   Systemd reload after removing units
-
-1.3.0	    2022-11-07   Added log_local rotation
-
-1.2.16	    2022-11-02   Added separate aide.conf for SELinux, minor fixes
-
-1.2.13 	    2022-10-31   Fixes and updates for working collection
-
-1.2.12 	    2022-10-30   Fixes and updates for working collection
-
-1.1.2 	    2022-10-29   Global host_vars are under Git protection, multiuser environment set
-
-1.0.15      2022-10-28   SCDRM goes public
-
-1.0.10      2022-10-20   Initial Gitlab commit
+Is kept in the README.
