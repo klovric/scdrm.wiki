@@ -1,4 +1,76 @@
-Welcome to the SCDRM wiki!
+# Welcome to the SCDRM wiki!
 
 
-This page is under construction.
+## What is SCDRM?
+It is a wrapper that acts as Ansible local agent and disaster recovery daemon for enterprise environments currently only for Red Hat Enterprise Linux.
+
+Software stack:
+ - AIDE: Intrusion detection system
+ - Ansible: provided as Ansible roles/collection, intended as Ansible local agent
+ - Git: change tracking and reverting
+ - script/tlog: terminal session logging
+
+It enforces secure change process, does security reporting, change tracking and management. 
+
+Can coexist with existing change management systems like Puppet, CFEngine, Ansible...
+
+***
+
+## Why would someone run it?
+Because people make mistakes!
+
+Because managing N(N)k machines in a heavily segmented infrastructure with Ansible is fun and easy!
+
+
+
+### Answer this question! 
+
+
+If a rookie sysadmin makes a typo in a playbook which got executed on ENTIRE inventory, and the typo resulted in /etc/passwd file getting deleted/overwritten, how long would it take you to recover from this?
+
+How bad would it hurt?
+
+
+***
+## How to use it?
+Get the project from Github or Ansible Galaxy.
+
+Install and adjust settings to your needs - change configuration variables, update .gitignore and aide.conf.
+
+By default your systems are actively set for disaster recovery, few most common scenarios.
+
+Spin it up from 'dryrun' mode to active system critical configuration protection.
+
+Embrace new change process into your environment by starting using 'adminmode/adminstart(-auto)' for all and any system changes, both interactive and automated.
+
+Get daily reports and make unauthorized changes impossible.
+
+
+***
+## Targeted audience
+Anyone looking for Ansible local agent.
+
+Anyone interested in running local disaster recovery agent for RHEL and up the uptime.
+
+Enterprise environments requiring hard and heavy security posture and compliance.
+
+Security managers looking for a free compliance/reporting/audit tool.
+
+
+***
+## What does it do / how does it work
+By default it will check for few most common man made disaster scenarios, like stopped network/SSH, missing default route, bad permissions, etc.
+
+When set with 'dryrun=0' it will actively protect /etc, /usr/lib/systemd/ and /usr/lib64/security, by using local Git instance for every directory. It will use Git to revert any unauthorized change.
+
+It will record user session for debugging/accounting purposes.
+
+All changes are committed with local Git instances and AIDE update is ran after EVERY exit from 'adminmode'.
+
+A global Git instance is taking care of commit metadata for every machine in your inventory, so the management node always knows about the changes in the infrastructure.
+This makes possible to revert settings for entire infrastructure in a safe and fast-ish manner.
+
+***
+## LICENCE
+GNU GPL v3 - see LICENSE for more details.
+
