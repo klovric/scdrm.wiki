@@ -26,7 +26,7 @@ Because managing N(N)k machines in a heavily segmented infrastructure with Ansib
 ### Answer this question! 
 
 
-If a rookie sysadmin makes a typo in a playbook which got executed on ENTIRE inventory, and the typo resulted in /etc/passwd file getting deleted/overwritten, how long would it take you to recover from this?
+If a junior sysadmin makes a typo in a playbook which got executed on ENTIRE inventory, and the typo resulted in /etc/passwd file getting deleted/overwritten, how long would it take you to recover from this?
 
 How bad would it hurt?
 
