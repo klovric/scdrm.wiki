@@ -70,7 +70,16 @@ All changes are committed with local Git instances and AIDE update is ran after 
 A global Git instance is taking care of commit metadata for every machine in your inventory, so the management node should always know about the current state in the infrastructure.
 This makes possible to revert settings for entire infrastructure in a safe and automated manner or just hunt for any unauthorized changes.
 
+Adminmode allows ONLY ONE user/script/playbook at a time to be doing changes to a machine. No more stepping over toes.
+
 ***
 ## LICENCE
 GNU GPL v3 - see LICENSE for more details.
 
+
+## VIDEO DEMO - v1.4.7
+You can watch the demo at:
+
+https://ibm.webex.com/ibm/ldr.php?RCID=370447dfd337cc651036af46684c0ae1
+
+Enter with iPNngwP8
