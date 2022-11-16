@@ -253,6 +253,13 @@ Once updated 'DRYRUN=0' in /etc/scdrm/scdrm.conf you have activated change/delet
 To do this for you inventory you can simply execute:
 
 	ansible-playbook playbooks/scdrm.yml -e "update=yes dryrun=0"
+                            or
+        scdrm-update-config--dryrun-off
+
+
+To change back to dryrun you can run:
+
+        scdrm-update-config--dryrun-on
 
 
  
@@ -370,16 +377,22 @@ Standard change process will update the local Git commit IDs locally as host var
 To collect the host vars run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "update=yes"
+                            or
+        scdrm-change-tracking_update
 
 To check for configuration version discrepancies run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "check=yes"
+                            or
+        scdrm-change-tracking_check
 
 To revert to previously recorded version run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "enforce=yes"
 			or
 	ansible-playbook playbooks/consistency-enforce.yml
+                        or
+        scdrm-consistency-enforce
 
 
 Bottom line, SCDRM takes care of configuration consistency in two levels:
@@ -410,6 +423,8 @@ Then run this to provision the updates to your fleet:
 
 
 	ansible-playbook playbooks/scdrm.yml -e "update=yes"
+                            or
+        scdrm-update-config
 
 Configuration update can be done inline - without making changes to any template/playbook.
 
@@ -418,8 +433,6 @@ This is my perferred and suggested method for testing.
 For production you want the values hardcoded into scdrm.yml for persistence reason.
 
 Simply run the scdrm.yml playbook with 'update=yes' and add any variable you need to update, i.e.
-
-	ansible-playbook playbooks/scdrm.yml -e "update=yes dryrun=0"
 
 	ansible-playbook playbooks/scdrm.yml -e "update=yes dryrun=0 check_freq=30"
 
@@ -471,6 +484,8 @@ If the last recorded commit IDs differs from live state, SCDRM will revert to la
 
 
 	ansible-playbook playbooks/consistency-enforce.yml
+                             or
+        scdrm-consistency-enforce
 
 
 Project also provides a simple revert playbook for fast config revert. You would use this with CAUTION.
