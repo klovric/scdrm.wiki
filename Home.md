@@ -261,6 +261,34 @@ To change back to dryrun you can run:
 
         scdrm-update-config--dryrun-on
 
+## 4.1 MULTI USER / AUTOMATION ENVIRONMENT SETUP
+
+I presume more then one person will be handling your infrastructure along with SCDRM.
+
+However only one person should run the installation.
+
+
+After installation has been successfully completed, you need to set it up for other users, as well. Here are the steps:
+
+1. All users should be part of additional group 'scdrm' so they can write to /scdrm/host_vars. They should also have elevated privileges.
+
+2. Copy scdrm install dir to another user's homedir and modify 'scdrm_install_dir' variable in scdrm/playbooks/vars/main.yml to reflect current working directory for that new user.
+
+3. Any program/script/cron using scdrm would need to have the directory available and properly set so it is able to write back to /scdrm/host_vars, as 'that' system user.
+
+## 4.2 BASH FUNCTIONS
+Starting from version 1.5.0 SCDRM installs a set of bash functions in your ~/.bashrc.
+
+These are just wrappers to save you from typing, simplify and speed up SCDRM management.
+
+Here is the current list:
+
+* scdrm-change-tracking_check
+* scdrm-change-tracking_update
+* scdrm-consistency-enforce
+* scdrm-update-config
+* scdrm-update-config--dryrun-off
+* scdrm-update-config--dryrun-on
 
  
 ## 5 DEINSTALLATION
