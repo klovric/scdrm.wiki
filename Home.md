@@ -73,7 +73,7 @@ This makes possible to revert settings for entire infrastructure in a safe and a
 Adminmode allows ONLY ONE user/script/playbook at a time to be doing changes to a machine. No more stepping over toes.
 
 ***
-## LICENCE
+## Licence
 GNU GPL v3 - see LICENSE for more details.
 
 
@@ -84,7 +84,7 @@ https://ibm.webex.com/ibm/ldr.php?RCID=370447dfd337cc651036af46684c0ae1
 
 Enter with iPNngwP8
 
-## KNOWN LIMITATIONS
+## Known limitations
 
  - Re-configuring exclusions in aide.conf and .gitignore is usually the first step to make as probably expectations won't be met using defaults.
 
@@ -113,7 +113,7 @@ Enter with iPNngwP8
 ----
 # Short story long
 
-## 1 INTRODUCTION
+## 1 Introduction
 
 While working with Nk RHEL infrastructure managed by CFEngine, which implementation was insufficient if you ask me, I've immediately started to write Ansible plays to deal with the infrastructure.
 
@@ -158,7 +158,7 @@ Recovering Nk machines over console is not something a sane person would enjoy n
 
 
 
-## 2 APPROACH
+## 2 Approach
 
 The idea is to check for changed/deleted critical system configuration files and revert.
 
@@ -180,7 +180,7 @@ Simple change revert can bring you system back to operational state.
 
 
 
-## 3 DESCRIPTION
+## 3 Description
 
 So, what does SCDRM exactly do? In detail.
 
@@ -232,7 +232,7 @@ which is how SCDRM determines which files to exclude.
 
 
 
-## 4 INSTALLATION
+## 4 Installation
 
 You should use the 'installation_wizard'.
 
@@ -261,7 +261,7 @@ To change back to dryrun you can run:
 
         scdrm-config-update--dryrun-on
 
-## 4.1 MULTI USER / AUTOMATION ENVIRONMENT SETUP
+## 4.1 Multi-user / automation environment setup
 
 I presume more then one person will be handling your infrastructure along with SCDRM.
 
@@ -276,7 +276,7 @@ After installation has been successfully completed, you need to set it up for ot
 
 3. Any program/script/cron using SCDRM would need to have the directory available and properly set so it is able to write back to /scdrm/host_vars, as 'that' system user.
 
-## 4.2 BASH FUNCTIONS
+## 4.2 Bash functions
 Starting from version 1.5.0 SCDRM installs a set of bash functions in your ~/.bashrc.
 
 These are just wrappers to save you from typing, simplify and speed up SCDRM management.
@@ -293,16 +293,20 @@ Here is the current list:
 * scdrm-remove-all                  - deinstall SCDRM from whole inventory
 * scdrm-install                     - install SCDRM to one (provided) machine from the inventory
 * scdrm-install-from-list           - install SCDRM to multiple machines from the provided inventory file
+* scdrm-commit                      - git commit changes for change tracking in /scdrm/host_vars
+
 
 
  
-## 5 DEINSTALLATION
+## 5 Deinstallation
 
 It is a two part procedure. 
 
 1. Remove SCDRM from your inventory:
 
         ansible-playbook playbooks/scdrm.yml -e "remove=yes"
+                              or
+        scdrm-remove-all
 
 
 2. Remove SCDRM and 'adminssh' from central management node.
@@ -311,7 +315,12 @@ It is a two part procedure.
 
 
 
-## 6 CHANGE PROCESS
+If you want to remove SCDRM from single machine in your inventory, you could use:
+   
+        scdrm-remove
+
+
+## 6 Change process
 
 Your existing change process must adapt. Meet 'adminssh' and 'adminstart'.
 
@@ -394,7 +403,7 @@ To test your SCDRM installation and restore process you can use example test.yml
 
 
 
-## 7 CHANGE TRACKING
+## 7 Change tracking
 With Ansible you could be deploying and managing clusters and fleets of servers sharing common configuration.
 
 You could be managing hundreds of stand-alone, configuration specific nodes.
@@ -444,9 +453,14 @@ By having global tracking in 'personal' Git, we have records and possibility to 
 Optionally, you could use your Gitlab/Github instance to keep host_vars in. The installation wizard will ask for this.
 
 
+To commit changes in /scdrm/host_vars where the change tracking is happening, after every change issue:
+    
+        scdrm-commit
 
 
-## 8 UPDATING CONFIGURATION
+
+
+## 8 Updating configuration
 
 Making changes to any SCDRM configuration file, should be done locally in the project templates/files/playbooks.
 
@@ -477,7 +491,7 @@ To remove SCDRM from your inventory run:
         scdrm-remove-all
 
 
-## 9 SESSION LOGGING
+## 9 Session logging
 Terminal session logging is enabled only for user logins, not for scripted runs.
 
 The logging is done locally in ~/.log_local directory for accounting, back-tracking and debugging purpose.
@@ -488,7 +502,7 @@ This will allow you to back-track and investigate in greater detail than before.
 
 
 
-## 10 DISASTER RECOVERY
+## 10 Disaster recovery
 Here comes a collection of real-life disaster cases that are easy to check and fix.
 
 All of these I have witnessed personally or heard from a colleague.
@@ -545,7 +559,7 @@ If you are lucky and no dependencies are broken, this should work just fine.
 
 
 
-## 11 FUTURE UPDATES
+## 11 Future release
 
 This is just a beginning.
 
