@@ -238,13 +238,13 @@ You should use the 'installation_wizard'.
 
 It will setup some variable and invoke two plays:
 
-        ansible-playbook playbooks/scdrm.yml    (installs fleet of hosts)
+        ansible-playbook playbooks/scdrm.yml    (installs fleet of hosts listed in 'scdrm/inventory' by default)
         
-        ansible-playbook playbooks/adminssh.yml (installs only localhost)
+        ansible-playbook playbooks/adminssh.yml (installs only localhost - central management node)
 
-Default install will set SCDRM in DRYRUN mode, meaning it will do only DR checks but will NOT revert any changes/deletions in given directories.
+Default install will set SCDRM in DRYRUN mode, meaning it will do only DR checks but will NOT revert any changes/deletions in given directories. It is also stacked with AIDE and route-guard, by default.
 
-This allows you to run if for some time and collect enough intelligence about changes in your environment.
+You could then run it for some time to collect enough intelligence about changes in your environment.
 
 Then you would most probably want to update your aide.conf and .gitignore to reflect your environment needs.
 
@@ -252,16 +252,26 @@ Once updated 'DRYRUN=0' in /etc/scdrm/scdrm.conf you have activated change/delet
 
 To do this for you inventory you can simply execute:
 
-	ansible-playbook playbooks/scdrm.yml -e "update=yes dryrun=0"
-                            or
-        scdrm-config-update--dryrun-off
+	**scdrm-config-update--dryrun-off**
 
 
 To change back to dryrun you can run:
 
-        scdrm-config-update--dryrun-on
+        **scdrm-config-update--dryrun-on**
 
-## 4.1 Multi-user / automation environment setup
+
+## 4.1 Modular installation
+Starting from version 1.6.0 you can very easily 'build your own SCDRM stack'.
+
+The 'installation_wizard' will ask you if you want to turn off AIDE and route-guard.
+
+This can be always set via global variables in scdrm.yml.
+
+Such approach allows users to choose where to run SCDRM with AIDE and/or route-guard as appropriate.
+
+
+
+## 4.2 Multi-user / automation environment setup
 
 I presume more then one person will be handling your infrastructure along with SCDRM.
 
@@ -276,7 +286,7 @@ After installation has been successfully completed, you need to set it up for ot
 
 3. Any program/script/cron using SCDRM would need to have the directory available and properly set so it is able to write back to /scdrm/host_vars, as 'that' system user.
 
-## 4.2 Bash functions
+## 4.3 Bash functions
 Starting from version 1.5.0 SCDRM installs a set of bash functions in your ~/.bashrc.
 
 These are just wrappers to save you from typing, simplify and speed up SCDRM management.
@@ -306,7 +316,7 @@ It is a two part procedure.
 
         ansible-playbook playbooks/scdrm.yml -e "remove=yes"
                               or
-        scdrm-remove-all
+        **scdrm-remove-all**
 
 
 2. Remove SCDRM and 'adminssh' from central management node.
@@ -317,7 +327,7 @@ It is a two part procedure.
 
 If you want to remove SCDRM from single machine in your inventory, you could use:
    
-        scdrm-remove
+        **scdrm-remove**
 
 
 ## 6 Change process
@@ -397,11 +407,13 @@ Only one script/playbook can be making changes to the system at a time.
 In case adminmode is active for more then 6 hours, it will be exited forcefully and all unsaved changes will get reverted (when NOT running 'DRYRUN' mode).
 
 
-To test your SCDRM installation and restore process you can use example test.yml:
+To test your SCDRM installation and restore process you can use example test.yml - it installs httpd and removes(!) /etc/httpd:
 
         ansible-playbook playbooks/test.yml
 
+You should cleanup after test, you can use:
 
+        ansible-playbook playbooks/test-cleanup.yml
 
 ## 7 Change tracking
 With Ansible you could be deploying and managing clusters and fleets of servers sharing common configuration.
@@ -420,21 +432,19 @@ To collect the host vars run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "update=yes"
                             or
-        scdrm-update-change-tracking
+        **scdrm-update-change-tracking**
 
 To check for configuration version discrepancies run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "check=yes"
                             or
-        scdrm-check-change-tracking
+        **scdrm-check-change-tracking**
 
 To revert to previously recorded version run:
 
-	ansible-playbook playbooks/change_tracking.yml -e "enforce=yes"
-			or
 	ansible-playbook playbooks/consistency-enforce.yml
                         or
-        scdrm-enforce-consistency
+        **scdrm-enforce-consistency**
 
 
 Bottom line, SCDRM takes care of configuration consistency in two levels:
