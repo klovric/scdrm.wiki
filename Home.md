@@ -252,12 +252,12 @@ Once updated 'DRYRUN=0' in /etc/scdrm/scdrm.conf you have activated change/delet
 
 To do this for you inventory you can simply execute:
 
-	**scdrm-config-update--dryrun-off**
+	scdrm-config-update--dryrun-off
 
 
 To change back to dryrun you can run:
 
-        **scdrm-config-update--dryrun-on**
+        scdrm-config-update--dryrun-on
 
 
 ## 4.1 Modular installation
@@ -316,7 +316,7 @@ It is a two part procedure.
 
         ansible-playbook playbooks/scdrm.yml -e "remove=yes"
                               or
-        **scdrm-remove-all**
+        scdrm-remove-all
 
 
 2. Remove SCDRM and 'adminssh' from central management node.
@@ -327,7 +327,7 @@ It is a two part procedure.
 
 If you want to remove SCDRM from single machine in your inventory, you could use:
    
-        **scdrm-remove**
+        scdrm-remove
 
 
 ## 6 Change process
@@ -432,19 +432,19 @@ To collect the host vars run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "update=yes"
                             or
-        **scdrm-update-change-tracking**
+        scdrm-update-change-tracking
 
 To check for configuration version discrepancies run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "check=yes"
                             or
-        **scdrm-check-change-tracking**
+        scdrm-check-change-tracking
 
 To revert to previously recorded version run:
 
 	ansible-playbook playbooks/consistency-enforce.yml
                         or
-        **scdrm-enforce-consistency**
+        scdrm-enforce-consistency
 
 
 Bottom line, SCDRM takes care of configuration consistency in two levels:
