@@ -254,12 +254,12 @@ To do this for you inventory you can simply execute:
 
 	ansible-playbook playbooks/scdrm.yml -e "update=yes dryrun=0"
                             or
-        scdrm-update-config--dryrun-off
+        scdrm-config-update--dryrun-off
 
 
 To change back to dryrun you can run:
 
-        scdrm-update-config--dryrun-on
+        scdrm-config-update--dryrun-on
 
 ## 4.1 MULTI USER / AUTOMATION ENVIRONMENT SETUP
 
@@ -283,12 +283,17 @@ These are just wrappers to save you from typing, simplify and speed up SCDRM man
 
 Here is the current list:
 
-* scdrm-change-tracking_check
-* scdrm-change-tracking_update
-* scdrm-consistency-enforce
-* scdrm-update-config
-* scdrm-update-config--dryrun-off
-* scdrm-update-config--dryrun-on
+* scdrm-check-change-tracking       - check for configuration version differences
+* scdrm-update-change-tracking      - updates configuration versions
+* scdrm-enforce-consistency         - check and revert configuration version when miss-match
+* scdrm-config-update               - update SCDRM configuration after editing scdrm.yml or any config/template file
+* scdrm-config-update--dryrun-off   - quickly turn off dryrun mode for active protection
+* scdrm-config-update--dryrun-on    - quickly turn on dryrun mode
+* scdrm-remove                      - deinstall SCDRM from specific machine
+* scdrm-remove-all                  - deinstall SCDRM from whole inventory
+* scdrm-install                     - install SCDRM to one (provided) machine from the inventory
+* scdrm-install-from-list           - install SCDRM to multiple machines from the provided inventory file
+
 
  
 ## 5 DEINSTALLATION
@@ -406,13 +411,13 @@ To collect the host vars run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "update=yes"
                             or
-        scdrm-change-tracking_update
+        scdrm-update-change-tracking
 
 To check for configuration version discrepancies run:
 
 	ansible-playbook playbooks/change_tracking.yml -e "check=yes"
                             or
-        scdrm-change-tracking_check
+        scdrm-check-change-tracking
 
 To revert to previously recorded version run:
 
@@ -420,7 +425,7 @@ To revert to previously recorded version run:
 			or
 	ansible-playbook playbooks/consistency-enforce.yml
                         or
-        scdrm-consistency-enforce
+        scdrm-enforce-consistency
 
 
 Bottom line, SCDRM takes care of configuration consistency in two levels:
@@ -452,11 +457,11 @@ Then run this to provision the updates to your fleet:
 
 	ansible-playbook playbooks/scdrm.yml -e "update=yes"
                             or
-        scdrm-update-config
+        scdrm-config-update
 
 Configuration update can be done inline - without making changes to any template/playbook.
 
-This is my perferred and suggested method for testing. 
+This is my preferred and suggested method for testing. 
 
 For production you want the values hardcoded into scdrm.yml for persistence reason.
 
@@ -468,6 +473,8 @@ Simply run the scdrm.yml playbook with 'update=yes' and add any variable you nee
 To remove SCDRM from your inventory run:
 
 	ansible-playbook playbooks/scdrm.yml -e "remove=yes"
+                       or
+        scdrm-remove-all
 
 
 ## 9 SESSION LOGGING
@@ -513,7 +520,7 @@ If the last recorded commit IDs differs from live state, SCDRM will revert to la
 
 	ansible-playbook playbooks/consistency-enforce.yml
                              or
-        scdrm-consistency-enforce
+        scdrm-enforce-consistency
 
 
 Project also provides a simple revert playbook for fast config revert. You would use this with CAUTION.
