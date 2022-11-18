@@ -521,11 +521,16 @@ To remove SCDRM from your inventory run:
 
 ## 9 Reporting
 
-Sample reporting is available using 'scdrm-report'. This will save a report txt under scdrm/reports/.
+Sample reporting is available using:
+
+    scdrm-report
+
+This will save a report txt under scdrm/reports/.
 
 Running any scdrm-* command will produce a log in scdrm/log/ and a txt report in scdrm/reports/
 
 The scdrm-report checks for any unauthorized modifications and reports OK/NOK.
+
 
 ## 10 Session logging
 Terminal session logging is enabled only for user logins, not for scripted runs.
