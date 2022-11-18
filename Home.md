@@ -502,7 +502,15 @@ To remove SCDRM from your inventory run:
         scdrm-remove-all
 
 
-## 9 Session logging
+## 9 Reporting
+
+Sample reporting is available using 'scdrm-report'. This will save a report txt under reports/.
+
+Running any scdrm-* command will produce a log in log/ and a txt report in reports/
+
+The scdrm-report checks for any unauthorized modifications and reports OK/NOK.
+
+## 10 Session logging
 Terminal session logging is enabled only for user logins, not for scripted runs.
 
 The logging is done locally in ~/.log_local directory for accounting, back-tracking and debugging purpose.
@@ -513,7 +521,7 @@ This will allow you to back-track and investigate in greater detail than before.
 
 
 
-## 10 Disaster recovery
+## 11 Disaster recovery
 Here comes a collection of real-life disaster cases that are easy to check and fix.
 
 All of these I have witnessed personally or heard from a colleague.
@@ -570,7 +578,7 @@ If you are lucky and no dependencies are broken, this should work just fine.
 
 
 
-## 11 Future release
+## 12 Future release
 
 This is just a beginning.
 
@@ -589,5 +597,5 @@ Several other 'modules' are planned and should be released in the 2023, like scd
 Let there be uptime!
 
 
-## 12 Important change log
+## 13 Important change log
 Is kept in the README.
