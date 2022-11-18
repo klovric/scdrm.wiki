@@ -304,6 +304,7 @@ Here is the current list:
 * scdrm-install                     - install SCDRM to one (provided) machine from the inventory
 * scdrm-install-from-list           - install SCDRM to multiple machines from the provided inventory file
 * scdrm-commit                      - git commit changes for change tracking in /scdrm/host_vars
+* scdrm-report                       - checks for unauthorized changes and creates a report file in reports/
 
 
 
