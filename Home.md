@@ -260,6 +260,9 @@ To change back to dryrun you can run:
         scdrm-config-update--dryrun-on
 
 
+To additionally install more hosts, use 'scdrm-install' and provide a hostname or inventory file.
+
+
 ## 4.1 Modular installation
 Starting from version 1.6.0 you can very easily 'build your own SCDRM stack'.
 
@@ -299,16 +302,18 @@ Here is the current list:
 * scdrm-config-update               - update SCDRM configuration after editing scdrm.yml or any config/template file
 * scdrm-config-update--dryrun-off   - quickly turn off dryrun mode for active protection
 * scdrm-config-update--dryrun-on    - quickly turn on dryrun mode
-* scdrm-remove                      - deinstall SCDRM from specific machine
-* scdrm-install                     - install SCDRM to one (provided) machine from the inventory
+* scdrm-remove                      - deinstall SCDRM
+* scdrm-install                     - install SCDRM
 * scdrm-commit                      - git commit changes for change tracking in /scdrm/host_vars
-* scdrm-report                       - checks for unauthorized changes and creates a report file in reports/
+* scdrm-report                      - checks for unauthorized changes and creates a report file in scdrm/reports/
+
 
 All of the functions have the same options/behaviour:
 
 * ZERO arguments - commands runs on default inventory specified in ansible.cfg ('scdrm/inventory')
 * hostname argument - command runs on single provided host which is part of default inventory
 * inventory argument - command runs on all hosts from provided inventory file
+
 
 For example:
 
