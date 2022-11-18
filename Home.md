@@ -300,15 +300,27 @@ Here is the current list:
 * scdrm-config-update--dryrun-off   - quickly turn off dryrun mode for active protection
 * scdrm-config-update--dryrun-on    - quickly turn on dryrun mode
 * scdrm-remove                      - deinstall SCDRM from specific machine
-* scdrm-remove-all                  - deinstall SCDRM from whole inventory
 * scdrm-install                     - install SCDRM to one (provided) machine from the inventory
-* scdrm-install-from-list           - install SCDRM to multiple machines from the provided inventory file
 * scdrm-commit                      - git commit changes for change tracking in /scdrm/host_vars
 * scdrm-report                       - checks for unauthorized changes and creates a report file in reports/
 
+All of the functions have the same options/behaviour:
 
+* ZERO arguments - commands runs on default inventory specified in ansible.cfg ('scdrm/inventory')
+* hostname argument - command runs on single provided host which is part of default inventory
+* inventory argument - command runs on all hosts from provided inventory file
+
+For example:
+
+    scdrm-report - this will scan and report on ALL hosts listed in 'scdrm/inventory'
+
+    scdrm-report rhel7 - scan and report host 'rhel7' which is part of 'scdrm/inventory'
+
+    scdrm-report hosts.inv - scan and report on ALL hosts listed in 'hosts.inv'(relative path)
 
  
+This approach keeps SCDRM management intuitive, simple and fast for usage.
+
 ## 5 Deinstallation
 
 It is a two part procedure. 
@@ -317,7 +329,7 @@ It is a two part procedure.
 
         ansible-playbook playbooks/scdrm.yml -e "remove=yes"
                               or
-        scdrm-remove-all
+        scdrm-remove
 
 
 2. Remove SCDRM and 'adminssh' from central management node.
@@ -328,7 +340,7 @@ It is a two part procedure.
 
 If you want to remove SCDRM from single machine in your inventory, you could use:
    
-        scdrm-remove
+        scdrm-remove <hostname>
 
 
 ## 6 Change process
@@ -499,14 +511,14 @@ To remove SCDRM from your inventory run:
 
 	ansible-playbook playbooks/scdrm.yml -e "remove=yes"
                        or
-        scdrm-remove-all
+        scdrm-remove
 
 
 ## 9 Reporting
 
-Sample reporting is available using 'scdrm-report'. This will save a report txt under reports/.
+Sample reporting is available using 'scdrm-report'. This will save a report txt under scdrm/reports/.
 
-Running any scdrm-* command will produce a log in log/ and a txt report in reports/
+Running any scdrm-* command will produce a log in scdrm/log/ and a txt report in scdrm/reports/
 
 The scdrm-report checks for any unauthorized modifications and reports OK/NOK.
 
@@ -515,7 +527,7 @@ Terminal session logging is enabled only for user logins, not for scripted runs.
 
 The logging is done locally in ~/.log_local directory for accounting, back-tracking and debugging purpose.
 
-For RHEL7 'script' is used and for newer versions 'tlog'.
+For RHEL7 'script' is used and for newer versions - 'tlog'.
 
 This will allow you to back-track and investigate in greater detail than before.
 
