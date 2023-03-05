@@ -320,19 +320,15 @@ This approach keeps SCDRM management intuitive, simple and fast for usage.
 
 ## 5 Deinstallation
 
-It is a two part procedure. 
 
-1. Remove SCDRM from your inventory:
+To Remove SCDRM from your inventory run:
 
-        ansible-playbook playbooks/scdrm.yml -e "remove=yes"
-                              or
         scdrm-remove
 
 
-2. Remove SCDRM and 'adminssh' from central management node.
+To Remove SCDRM and 'adminssh' from central management node and inventory hosts, run:
 
-        ansible-playbook playbooks/adminssh-remove.yml
-
+        scdrm-uninstall-all
 
 
 If you want to remove SCDRM from single machine in your inventory, you could use:
@@ -440,20 +436,19 @@ Standard change process will update the local Git commit IDs locally as host var
 
 To collect the host vars run:
 
-	ansible-playbook playbooks/change_tracking.yml -e "update=yes"
-                            or
+
         scdrm-update-change-tracking
+
 
 To check for configuration version discrepancies run:
 
-	ansible-playbook playbooks/change_tracking.yml -e "check=yes"
-                            or
+
         scdrm-check-change-tracking
+
 
 To revert to previously recorded version run:
 
-	ansible-playbook playbooks/consistency-enforce.yml
-                        or
+
         scdrm-enforce-consistency
 
 
@@ -476,7 +471,6 @@ Optionally, you could use your Gitlab/Github instance to keep host_vars in. The 
 To commit changes in /scdrm/host_vars where the change tracking is happening, after every change issue:
     
         scdrm-commit
-
 
 
 
