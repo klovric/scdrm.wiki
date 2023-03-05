@@ -2,7 +2,8 @@
 
 
 ## What is SCDRM?
-It is a wrapper that acts as Ansible local agent and disaster recovery daemon for enterprise environments currently only for Red Hat Enterprise Linux.
+It is a wrapper that acts as Ansible local agent and disaster recovery daemon for enterprise environments.
+Tested on RHEL 7/8/9, Debian 10/11 and Ubuntu 2204/2210, x86 architecture.
 
 Software stack:
  - AIDE: Intrusion detection system
@@ -50,11 +51,9 @@ Get daily reports and make unauthorized changes impossible.
 ## Targeted audience
 Anyone looking for a free Ansible local agent.
 
-Anyone interested in running a free local disaster recovery agent for RHEL and up the uptime.
+Anyone interested in running a free local disaster recovery agent for Linux and up the uptime.
 
 Enterprise environments requiring hard and heavy security posture and compliance.
-
-Security managers looking for a free compliance/reporting/audit tool.
 
 
 ***
@@ -76,13 +75,6 @@ Adminmode allows ONLY ONE user/script/playbook at a time to be doing changes to 
 ## Licence
 GNU GPL v3 - see LICENSE for more details.
 
-
-## VIDEO DEMO - v1.4.7
-You can watch the demo at:
-
-https://ibm.webex.com/ibm/ldr.php?RCID=370447dfd337cc651036af46684c0ae1
-
-Enter with iPNngwP8
 
 ## Known limitations
 
@@ -497,9 +489,8 @@ If variables you are looking for are not in the scdrm.yml, look for templates an
 Then run this to provision the updates to your fleet:
 
 
-	ansible-playbook playbooks/scdrm.yml -e "update=yes"
-                            or
-        scdrm-config-update
+	scdrm-config-update
+
 
 Configuration update can be done inline - without making changes to any template/playbook.
 
@@ -507,15 +498,10 @@ This is my preferred and suggested method for testing.
 
 For production you want the values hardcoded into scdrm.yml for persistence reason.
 
-Simply run the scdrm.yml playbook with 'update=yes' and add any variable you need to update, i.e.
-
-	ansible-playbook playbooks/scdrm.yml -e "update=yes dryrun=0 check_freq=30"
-
 
 To remove SCDRM from your inventory run:
 
-	ansible-playbook playbooks/scdrm.yml -e "remove=yes"
-                       or
+	
         scdrm-remove
 
 
@@ -557,12 +543,16 @@ Here I will list all active DR sanity checks and their automatic recovery which 
  - ownership and permissions of /, /usr, /etc, 
  - is sshd active and unmasked
  - is (network|NetworkManger).service active and unmasked
- - if /etc/nologin or /var/run/nologin exist
- - rpm verify sshd, coreutils, bash, glibc
- - if default route is missing
+ - if /etc/nologin or /var/run/nologin exist, remove them
+ - verify sshd, coreutils, bash, glibc and reinstall if corrupted
+ - if default route is missing or unreachable, restore previously known default route
+ - verify fstab and do some moutpoint sanity checks
+ - verify systemd units
 
 
 SCDRM will try to prevent accidental deletion of its own files and .git by making files immutable.
+
+It also restarts itself if the service is found stopped.
 
 
 It will download rpms (glibc, rpm, coreutils) into /scdrm for different rescue scenarios.
@@ -573,9 +563,7 @@ When the SCDRM has been set fully and the change process respected, you can use 
 If the last recorded commit IDs differs from live state, SCDRM will revert to last recorded commit.
 
 
-	ansible-playbook playbooks/consistency-enforce.yml
-                             or
-        scdrm-enforce-consistency
+	scdrm-enforce-consistency
 
 
 Project also provides a simple revert playbook for fast config revert. You would use this with CAUTION.
